@@ -1,0 +1,38 @@
+@use "../../styles/tokens" as *;
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-unit;
+
+  // Mobile: one row that scrolls sideways instead of wrapping.
+  @include mobile {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px; // room for the focus ring
+  }
+}
+
+// Pill with a sand border; teal fill when selected.
+.chip {
+  flex-shrink: 0;
+  min-height: $tap-target;
+  padding: 0 20px;
+  border: 1px solid $sand;
+  border-radius: $radius-pill;
+  background-color: $white;
+  color: $ink;
+  font-size: var(--text-label);
+  font-weight: 500;
+
+  &:hover {
+    border-color: $deep-teal;
+  }
+}
+
+.selected {
+  border-color: $deep-teal;
+  background-color: $deep-teal;
+  color: $white;
+  font-weight: 700;
+}

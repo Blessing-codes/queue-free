@@ -1,0 +1,128 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/buttons" as *;
+
+// White card, 16 px radius, sand border, coloured left stripe.
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%; // cards in the same grid row line up
+  padding: $card-padding + 4px;
+  border: 1px solid $sand;
+  border-left-width: 6px;
+  border-radius: $radius-card;
+  background-color: $white;
+}
+
+// Stripe colours: queue-level colours used for queue levels only.
+.short {
+  border-left-color: $short-green;
+}
+
+.moderate {
+  border-left-color: $moderate-amber;
+}
+
+.long {
+  border-left-color: $long-red;
+}
+
+.unknown {
+  border-left-color: $sand;
+}
+
+// ---------- Header: initial, name, badge ----------
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-button;
+  background-color: $mist-teal;
+  color: $deep-teal;
+  font-family: $font-heading;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0; // lets long names wrap instead of pushing the badge out
+}
+
+// Place names use Inter (like the mock-up); Fraunces is for page titles and wait times.
+.name {
+  font-family: $font-body;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.meta {
+  color: $slate;
+  font-size: 14px;
+}
+
+// ---------- Live wait ----------
+.wait {
+  color: $slate;
+}
+
+.waitNumber {
+  color: $ink;
+  font-family: $font-heading;
+  font-size: var(--text-wait);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.noData {
+  color: $slate;
+  font-size: 14px;
+}
+
+// ---------- Strip and details ----------
+.details {
+  color: $slate;
+  font-size: 14px;
+}
+
+.quietHour {
+  color: $soft-indigo;
+}
+
+.freshness {
+  font-size: var(--text-small);
+}
+
+// Old data (newest report over 45 minutes old) is faded.
+// Only the big number and the bars fade; the words stay readable.
+.gettingOld {
+  .waitNumber,
+  .strip {
+    opacity: 0.55;
+  }
+}
+
+// ---------- Buttons ----------
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: auto; // pushes the buttons to the bottom of the card
+}
+
+.primaryButton {
+  @include primary-button;
+}
+
+.secondaryButton {
+  @include secondary-button;
+}

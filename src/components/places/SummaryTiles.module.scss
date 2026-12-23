@@ -1,0 +1,40 @@
+@use "../../styles/tokens" as *;
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $card-gap;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border: 1px solid $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+
+  // Mobile: number and label side by side, so the tiles take less height.
+  @include mobile {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+}
+
+.value {
+  font-family: $font-heading;
+  font-size: var(--text-wait);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.label {
+  color: $slate;
+}

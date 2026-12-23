@@ -1,0 +1,18 @@
+@use "../../styles/tokens" as *;
+
+.strip {
+  display: flex;
+  align-items: flex-end; // bars grow upwards from the bottom
+  gap: 4px;
+  height: 32px;
+}
+
+.bar {
+  flex: 1;
+  border-radius: 4px;
+  background-color: $sand;
+}
+
+.quietest {
+  background-color: $soft-indigo;
+}

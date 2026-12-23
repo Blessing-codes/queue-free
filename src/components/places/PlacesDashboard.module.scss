@@ -1,0 +1,88 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/buttons" as *;
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1400px;
+}
+
+// ---------- Search + Report button ----------
+.topBar {
+  display: flex;
+  gap: 16px;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.reportButton {
+  @include primary-button;
+  min-height: 52px; // same height as the search box
+  padding: 0 28px;
+}
+
+// ---------- Greeting ----------
+.greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subtitle {
+  color: $slate;
+  font-size: 18px;
+}
+
+// ---------- Chips + toggle ----------
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.resultCount {
+  margin-bottom: -8px; // sits close to the cards it describes
+  color: $slate;
+  font-size: var(--text-small);
+}
+
+// ---------- Card grid: 3 columns / 2 on tablet / 1 on mobile ----------
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $card-gap + 6px;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---------- Loading and empty states ----------
+.message {
+  color: $slate;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 32px;
+  border: 1px dashed $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+}
+
+.clearButton {
+  @include secondary-button;
+}

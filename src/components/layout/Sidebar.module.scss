@@ -1,0 +1,69 @@
+@use "../../styles/tokens" as *;
+
+.sidebar {
+  // Stays in view while the page content scrolls.
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  height: 100vh;
+  padding: 32px 24px;
+  background-color: $deep-teal;
+  color: $white;
+
+  @include tablet {
+    padding: 24px 12px;
+    align-items: center;
+  }
+
+  // Mobile uses the bottom bar instead.
+  @include mobile {
+    display: none;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: $tap-target;
+  color: $white;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline-color: $white;
+  }
+}
+
+// Rounded square with the letter Q, as in the mock-up.
+.logoMark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-button;
+  background-color: $mist-teal;
+  color: $deep-teal;
+  font-family: $font-heading;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.logoText {
+  font-family: $font-heading;
+  font-size: 26px;
+  font-weight: 600;
+
+  // Tablet: only the Q mark fits. The link still has a name
+  // for screen readers because the text is visually hidden, not removed.
+  @include tablet {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}

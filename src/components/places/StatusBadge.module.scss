@@ -1,0 +1,33 @@
+@use "../../styles/tokens" as *;
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: $radius-pill;
+  font-size: var(--text-label);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+// Each pair below passes WCAG AA (see _tokens.scss).
+.short {
+  background-color: $short-bg;
+  color: $short-text;
+}
+
+.moderate {
+  background-color: $moderate-bg;
+  color: $moderate-text;
+}
+
+.long {
+  background-color: $long-bg;
+  color: $long-text;
+}
+
+// No colour from the queue palette: we don't know the level.
+.unknown {
+  background-color: $warm-cream;
+  color: $slate;
+  font-size: var(--text-small);
+}

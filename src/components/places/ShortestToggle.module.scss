@@ -1,0 +1,21 @@
+@use "../../styles/tokens" as *;
+
+// The whole label is clickable, and at least 48 px tall.
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: $tap-target;
+  font-size: var(--text-label);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  // Colours the browser's own checkbox teal: simple and accessible.
+  accent-color: $deep-teal;
+  cursor: pointer;
+}

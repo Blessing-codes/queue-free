@@ -1,0 +1,52 @@
+@use "../../styles/tokens" as *;
+
+// CSS Grid with two columns: sidebar | content.
+.shell {
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr;
+  min-height: 100vh;
+
+  @include tablet {
+    grid-template-columns: $sidebar-width-collapsed 1fr;
+  }
+
+  // Mobile: one column; the bottom bar is position: fixed.
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.main {
+  // min-width: 0 stops wide content (like a long search bar)
+  // from stretching the grid column and causing sideways scrolling.
+  min-width: 0;
+  padding: 32px 40px;
+
+  @include tablet {
+    padding: 24px 28px;
+  }
+
+  @include mobile {
+    padding: 20px 16px;
+    // Leave room so the fixed bottom bar never covers the content.
+    padding-bottom: calc(#{$bottom-nav-height} + 24px);
+  }
+}
+
+// Off-screen until a keyboard user tabs to it.
+.skipLink {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 12px 16px;
+  border-radius: $radius-button;
+  background-color: $white;
+  color: $deep-teal;
+  font-weight: 700;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}

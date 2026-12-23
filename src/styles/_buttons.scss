@@ -1,0 +1,51 @@
+// Button styles from the Design Document (section 9.1), written as
+// mixins so any component can use them:
+//   @use "../../styles/buttons" as *;
+//   .myButton { @include primary-button; }
+@use "tokens" as *;
+
+// Shared by both kinds of button.
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-unit;
+  min-height: $tap-target;
+  padding: 0 20px;
+  border-radius: $radius-button;
+  font-size: var(--text-label);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+// Deep teal fill, white bold text. Hover goes darker.
+@mixin primary-button {
+  @include button-base;
+  border: 2px solid $deep-teal;
+  background-color: $deep-teal;
+  color: $white;
+
+  &:hover:not(:disabled) {
+    border-color: $deep-teal-dark;
+    background-color: $deep-teal-dark;
+  }
+}
+
+// White fill, teal outline and text.
+@mixin secondary-button {
+  @include button-base;
+  border: 2px solid $deep-teal;
+  background-color: $white;
+  color: $deep-teal;
+
+  &:hover:not(:disabled) {
+    background-color: $mist-teal;
+  }
+}

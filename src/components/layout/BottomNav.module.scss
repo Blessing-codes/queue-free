@@ -1,0 +1,18 @@
+@use "../../styles/tokens" as *;
+
+.bottomNav {
+  // Hidden on tablet and laptop: the sidebar is used there.
+  display: none;
+
+  @include mobile {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    height: $bottom-nav-height;
+    background-color: $white;
+    border-top: 1px solid $sand;
+  }
+}

@@ -1,0 +1,130 @@
+// =============================================================
+// Global styles: loaded once, in src/app/layout.js.
+// Component styles live next to each component in .module.scss.
+// =============================================================
+@use "../styles/tokens" as *;
+
+// ---------- Type scale as CSS variables (Design Document 6) ----------
+// CSS variables can change inside a media query, so the
+// mobile sizes only need to be written once, here.
+:root {
+  --text-title: 36px;      // logo and page titles
+  --text-wait: 30px;       // wait times
+  --text-heading: 24px;    // section headings
+  --text-body: 16px;
+  --text-label: 15px;      // buttons and labels (bold)
+  --text-small: 13px;      // timestamps
+
+  @include mobile {
+    --text-title: 28px;
+    --text-wait: 24px;
+    --text-heading: 20px;
+  }
+}
+
+// ---------- A small reset ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// Form controls do not inherit the page font by default.
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+// ---------- Base page ----------
+body {
+  min-height: 100vh;
+  background-color: $warm-cream;
+  color: $ink;
+  font-family: $font-body;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-heading;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--text-title);
+}
+
+h2 {
+  font-size: var(--text-heading);
+}
+
+a {
+  color: $deep-teal;
+}
+
+// ---------- Accessibility helpers ----------
+
+// Indigo focus ring on every interactive element.
+:focus-visible {
+  @include focus-ring;
+}
+
+// Hides text visually but keeps it for screen readers.
+// Used, for example, for labels on icon-only controls.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Switch off animations for people who ask for reduced motion.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

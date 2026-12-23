@@ -1,0 +1,91 @@
+// =============================================================
+// Design tokens for Queue-Free
+// Every value here comes from the Design Document
+// (docs/Queue-Free_Design_Document.docx, sections 5, 6, 8 and 9).
+//
+// This is a SASS "partial" (the file name starts with "_"), so it
+// is never compiled on its own. Other .scss files load it with:
+//   @use "../styles/tokens" as *;
+// Change a colour here and the whole app updates.
+// =============================================================
+
+// ---------- Colours (Design Document 5.1) ----------
+$deep-teal: #0b5d66;        // sidebar, primary buttons, active filters, progress bars
+$deep-teal-dark: #094a51;   // hover state for primary buttons
+$deep-teal-light: #13707a;  // active sidebar item (white text on it is 5.8 : 1)
+$mist-teal: #d9efef;        // icon backgrounds, selected options, soft fills
+$soft-indigo: #4a5fc1;      // "quietest hour", best-time tips, focus rings
+$warm-cream: #fbf7f0;       // page background
+$white: #ffffff;            // cards, dialogs, forms
+$ink: #1e2b2f;              // main text
+$slate: #5b6b70;            // secondary text
+$sand: #e6dfd2;             // borders, dividers, progress-bar track
+
+// Queue levels ONLY. Never use these for decoration.
+// Each level has a strong colour (stripes, bars) plus a pale
+// background and dark text for badges. All badge pairs pass WCAG AA.
+$short-green: #2f9e6e;
+$short-text: #1e6b4a;       // on $short-bg = 5.6 : 1
+$short-bg: #e3f4ec;
+
+$moderate-amber: #f2b134;
+$moderate-text: #7a5300;    // on $moderate-bg = 6.1 : 1
+$moderate-bg: #fcf0d4;
+
+$long-red: #d9483b;
+$long-text: #a5281d;        // on $long-bg = 5.9 : 1
+$long-bg: #fbe4e1;
+
+// ---------- Typography (Design Document 6) ----------
+// The font files are loaded by next/font in src/app/layout.js,
+// which exposes them as CSS variables. Georgia and system-ui are
+// the fallbacks the design asks for on slow connections.
+$font-heading: var(--font-fraunces), Georgia, serif;
+$font-body: var(--font-inter), system-ui, sans-serif;
+
+// ---------- Spacing and shape (Design Document 9.2) ----------
+$space-unit: 8px;           // everything is a multiple of 8 px
+$card-padding: 16px;
+$card-gap: 14px;
+$radius-card: 16px;
+$radius-button: 12px;
+$radius-pill: 999px;        // fully rounded badges and chips
+$tap-target: 48px;          // minimum size for anything you can tap
+$shadow-dialog: 0 12px 32px rgba(30, 43, 47, 0.16); // dialogs only
+
+// ---------- Layout ----------
+$sidebar-width: 260px;
+$sidebar-width-collapsed: 84px; // tablet: icons only
+$bottom-nav-height: 64px;
+
+// ---------- Breakpoints (Design Document 8) ----------
+// Mobile: under 640 px | Tablet: 640 to 1024 px | Laptop: over 1024 px
+$breakpoint-tablet: 640px;
+$breakpoint-laptop: 1024px;
+
+// Usage:  @include mobile { ... }
+@mixin mobile {
+  @media (max-width: ($breakpoint-tablet - 1px)) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $breakpoint-tablet) and (max-width: $breakpoint-laptop) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (min-width: ($breakpoint-laptop + 1px)) {
+    @content;
+  }
+}
+
+// The indigo keyboard focus ring (Design Document 10).
+// We use :focus-visible so the ring shows for keyboard users,
+// not when someone clicks with a mouse.
+@mixin focus-ring {
+  outline: 3px solid $soft-indigo;
+  outline-offset: 2px;
+}

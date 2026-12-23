@@ -1,0 +1,25 @@
+@use "../../styles/tokens" as *;
+
+.searchBar {
+  flex: 1;
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 1px solid $sand;
+  border-radius: $radius-button;
+  background-color: $white;
+  color: $ink;
+
+  &::placeholder {
+    color: $slate;
+  }
+
+  // Teal border on focus, plus the global indigo focus ring.
+  &:focus {
+    border-color: $deep-teal;
+  }
+}

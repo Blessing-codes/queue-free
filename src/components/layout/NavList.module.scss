@@ -1,0 +1,84 @@
+@use "../../styles/tokens" as *;
+
+// ---------- Shared link styles ----------
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: $tap-target;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+// ---------- Sidebar (laptop and tablet): light text on deep teal ----------
+.sidebarList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .link {
+    padding: 0 16px;
+    border-radius: $radius-button;
+    color: $mist-teal; // 6.3 : 1 on deep teal
+    font-size: 17px;
+    font-weight: 500;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    // The indigo ring would be hard to see on dark teal, so use white here.
+    &:focus-visible {
+      outline-color: $white;
+    }
+  }
+
+  .active,
+  .active:hover {
+    background-color: $deep-teal-light;
+    color: $white;
+    font-weight: 700;
+  }
+
+  // Tablet: the sidebar is narrow, so show only the icons.
+  // The text stays in the page for screen readers (visually hidden).
+  @include tablet {
+    .link {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+}
+
+// ---------- Bottom bar (mobile): white bar, teal for the active page ----------
+.bottomList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 100%;
+
+  .link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+    color: $slate;
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+
+  // Active page: teal, bold, and a bar on top, so it is not shown by colour alone.
+  .active {
+    color: $deep-teal;
+    font-weight: 700;
+    box-shadow: inset 0 3px 0 $deep-teal;
+  }
+}
