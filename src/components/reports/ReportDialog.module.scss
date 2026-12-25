@@ -1,0 +1,177 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/buttons" as *;
+
+// ---------- The dialog box ----------
+// Laptop/tablet: a centred box. Mobile: a sheet stuck to the bottom,
+// easy to reach with a thumb (Design Document 4.5 and 8).
+.dialog {
+  width: min(480px, calc(100% - 32px));
+  padding: 0; // padding lives on .content, so clicks on the dialog itself = backdrop
+  border: none;
+  border-radius: 20px;
+  background-color: $white;
+  color: $ink;
+  box-shadow: $shadow-dialog; // dialogs are the only place with a shadow
+
+  // The dimmed page behind the dialog.
+  &::backdrop {
+    background-color: rgba(30, 43, 47, 0.55);
+  }
+
+  @include mobile {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0; // pushes it to the bottom of the screen
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+
+  @include mobile {
+    padding: 24px 16px 32px;
+  }
+}
+
+.title {
+  font-size: var(--text-heading);
+}
+
+.subtle {
+  margin-top: -8px;
+  color: $slate;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.select {
+  min-height: $tap-target;
+  padding: 0 12px;
+  border: 1px solid $sand;
+  border-radius: $radius-button;
+  background-color: $white;
+}
+
+// ---------- The three options (Design Document 9.1 "Report option") ----------
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 10px 16px;
+  border: 2px solid $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+  text-align: left;
+
+  &:hover:not(:disabled) {
+    border-color: $deep-teal;
+    background-color: $mist-teal;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: $white;
+  font-weight: 700;
+}
+
+// Queue-level colours, because these options ARE the queue levels.
+.short {
+  background-color: $short-green;
+}
+
+.moderate {
+  background-color: $moderate-amber;
+  color: $ink;
+}
+
+.long {
+  background-color: $long-red;
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+}
+
+.word {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.range {
+  color: $slate;
+  font-size: 14px;
+}
+
+.message {
+  min-height: 1.5em; // keeps the layout still when the text appears
+  font-weight: 700;
+}
+
+// ---------- Buttons ----------
+.primary {
+  @include primary-button;
+  width: 100%;
+}
+
+.secondary {
+  @include secondary-button;
+  width: 100%;
+}
+
+// ---------- Thank-you screen ----------
+.thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+
+  .subtle {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+}
+
+// Teal, not green: green is kept for "short queue" only.
+.thanksIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: $mist-teal;
+  color: $deep-teal;
+  font-size: 26px;
+  font-weight: 700;
+}

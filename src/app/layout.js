@@ -1,6 +1,7 @@
 import { Fraunces, Inter } from "next/font/google";
 import AppShell from "@/components/layout/AppShell";
 import { ReportsProvider } from "@/context/ReportsContext";
+import { ReportDialogProvider } from "@/context/ReportDialogContext";
 import "./globals.scss";
 
 // next/font downloads these Google Fonts at build time and serves
@@ -13,7 +14,8 @@ const fraunces = Fraunces({
 });
 
 const inter = Inter({
-  subsets: ["latin"],
+  // "latin-ext" is needed for the cedi sign (₵) in fee amounts.
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "700"], // body, nav links, buttons/labels
   variable: "--font-inter",
 });
@@ -28,9 +30,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body>
-        {/* Every page (and the sidebar) can read the shared reports. */}
+        {/* Every page (and the sidebar) can read the shared reports,
+            and any "Report" button can open the quick report dialog. */}
         <ReportsProvider>
-          <AppShell>{children}</AppShell>
+          <ReportDialogProvider>
+            <AppShell>{children}</AppShell>
+          </ReportDialogProvider>
         </ReportsProvider>
       </body>
     </html>

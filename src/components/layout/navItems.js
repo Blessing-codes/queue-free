@@ -12,10 +12,11 @@ export const navItems = [
 ];
 
 // Works out whether a nav link is for the page we are on.
-// "/" only matches the home page exactly; other links also match
-// their sub-pages, e.g. "/carry/ecobank" keeps "What to carry" active.
+// "/" (Places) matches the home page and the place details pages
+// ("/places/ecobank-ridge"). Other links also match their sub-pages,
+// e.g. "/carry/ecobank-ridge" keeps "What to carry" active.
 export function isActiveLink(href, currentPath) {
   if (!currentPath) return false;
-  if (href === "/") return currentPath === "/";
+  if (href === "/") return currentPath === "/" || currentPath.startsWith("/places/");
   return currentPath === href || currentPath.startsWith(href + "/");
 }

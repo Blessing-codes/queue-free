@@ -1,0 +1,127 @@
+@use "../../styles/tokens" as *;
+
+// One column per hour, side by side, sharing the width equally.
+.chart {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 8px;
+
+  @include mobile {
+    gap: 4px;
+  }
+}
+
+// Each column: minutes on top, the bar, then the hour label.
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border: 2px solid transparent;
+  border-radius: $radius-button;
+}
+
+// The quietest hour: indigo outline and indigo text.
+.quietest {
+  border-color: $soft-indigo;
+
+  .value,
+  .hour {
+    color: $soft-indigo;
+    font-weight: 700;
+  }
+}
+
+.value {
+  color: $ink;
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+// A fixed-height box; the bar inside grows up from the bottom.
+.barArea {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 160px;
+
+  @include mobile {
+    height: 120px;
+  }
+}
+
+.bar {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+}
+
+// Queue-level colours: these bars show queue levels.
+.short {
+  background-color: $short-green;
+}
+
+.moderate {
+  background-color: $moderate-amber;
+}
+
+.long {
+  background-color: $long-red;
+}
+
+.noData {
+  height: 4px;
+  background-color: $sand;
+}
+
+.hour {
+  color: $slate;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+// Phones: "12 PM" is too wide for nine columns, so show "12p" instead.
+.hourShort {
+  display: none;
+}
+
+@include mobile {
+  .hourFull {
+    display: none;
+  }
+
+  .hourShort {
+    display: inline;
+  }
+}
+
+// ---------- Legend ----------
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+  color: $slate;
+  font-size: var(--text-small);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.quietSwatch {
+  border: 2px solid $soft-indigo;
+}
+
+.empty {
+  color: $slate;
+}

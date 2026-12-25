@@ -20,6 +20,11 @@ export const LEVELS = {
   long: { label: "Long", range: "45 minutes or more" },
 };
 
+// The order levels are shown in, and a symbol for each, so a level has
+// a shape as well as a colour (✓ short, • moderate, ! long).
+export const LEVEL_ORDER = ["short", "moderate", "long"];
+export const LEVEL_SYMBOLS = { short: "✓", moderate: "•", long: "!" };
+
 // People report a level (one tap), not an exact number of minutes.
 // We store a typical number for each level so that reports can be
 // averaged: Short = 10, Moderate = 30, Long = 60 minutes.
@@ -118,6 +123,21 @@ export function getQuietestHour(hourlyAverages) {
   }
 
   return quietest === null ? null : quietest.hour;
+}
+
+// Everything the screens show about one place, worked out from its reports.
+// Used by both the dashboard cards and the place details page.
+// Returns { place, status, hourlyAverages, quietestHour }.
+export function summarisePlace(place, reports, now) {
+  const placeReports = getReportsForPlace(reports, place.id);
+  const hourlyAverages = getHourlyAverages(placeReports, place.openHour, place.closeHour);
+
+  return {
+    place: place,
+    status: getLiveStatus(placeReports, now),
+    hourlyAverages: hourlyAverages,
+    quietestHour: getQuietestHour(hourlyAverages),
+  };
 }
 
 // Numbers for the three summary tiles at the top of the dashboard.

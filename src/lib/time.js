@@ -10,6 +10,14 @@ export function formatHour(hour) {
   return `${hourOnClock} ${suffix}`;
 }
 
+// Short form for small screens: 14 → "2p", 9 → "9a", 12 → "12p".
+export function formatShortHour(hour) {
+  const suffix = hour < 12 ? "a" : "p";
+  let hourOnClock = hour % 12;
+  if (hourOnClock === 0) hourOnClock = 12;
+  return `${hourOnClock}${suffix}`;
+}
+
 // How long ago a timestamp was: "just now", "5 min ago", "2 h ago".
 export function formatTimeAgo(timestamp, now) {
   const minutesAgo = Math.floor((now - timestamp) / MINUTE_IN_MS);

@@ -8,13 +8,8 @@ import { places } from "@/data/places";
 import { ALL_CATEGORIES } from "@/data/categories";
 import { useReports } from "@/context/ReportsContext";
 import useNow from "@/hooks/useNow";
-import {
-  getReportsForPlace,
-  getLiveStatus,
-  getHourlyAverages,
-  getQuietestHour,
-  getDashboardSummary,
-} from "@/lib/queue";
+import { useReportDialog } from "@/context/ReportDialogContext";
+import { summarisePlace, getDashboardSummary } from "@/lib/queue";
 import { filterPlaceSummaries, sortByDistance, sortByShortestQueue } from "@/lib/placeFilters";
 import { getGreeting } from "@/lib/time";
 import SearchBar from "./SearchBar";
@@ -32,6 +27,7 @@ export default function PlacesDashboard() {
   // Reports come from Supabase through the shared ReportsContext.
   const { reports, status, errorMessage, retry } = useReports();
   const now = useNow();
+  const { openReport } = useReportDialog();
 
   const isLoading = status === "loading" || now === null;
 
@@ -40,8 +36,8 @@ export default function PlacesDashboard() {
     <>
       <div className={styles.topBar}>
         <SearchBar value={searchText} onChange={setSearchText} />
-        {/* Opens the quick report dialog in Stage 4. */}
-        <button type="button" className={styles.reportButton} disabled>
+        {/* No place given: the dialog asks which place first. */}
+        <button type="button" className={styles.reportButton} onClick={() => openReport(null)}>
           Report a queue
         </button>
       </div>
@@ -82,17 +78,7 @@ export default function PlacesDashboard() {
   // ---------- Work out each place's numbers ----------
   // One "summary" per place: the place itself plus everything we
   // calculate from its reports.
-  const placeSummaries = places.map((place) => {
-    const placeReports = getReportsForPlace(reports, place.id);
-    const hourlyAverages = getHourlyAverages(placeReports, place.openHour, place.closeHour);
-
-    return {
-      place: place,
-      status: getLiveStatus(placeReports, now),
-      hourlyAverages: hourlyAverages,
-      quietestHour: getQuietestHour(hourlyAverages),
-    };
-  });
+  const placeSummaries = places.map((place) => summarisePlace(place, reports, now));
 
   // Tiles count every place, whatever the filters say.
   const dashboardSummary = getDashboardSummary(placeSummaries, reports, now);

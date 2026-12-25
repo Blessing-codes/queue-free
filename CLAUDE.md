@@ -28,10 +28,12 @@ that explain *why*, no clever one-liners, no unnecessary libraries.
 - **React** concepts from the course: components, `useState`, `useEffect`, Context API for shared state
 - Fonts with `next/font/google`: **Fraunces** (headings) and **Inter** (body/UI)
 - Git + GitHub for version control; deploy to Vercel at the end
-- **Data storage: NOT DECIDED YET.** Options: Supabase (shared and survives deployment),
-  Next.js API routes + JSON file (matches the capstone's "mock backend" but won't persist on Vercel),
-  or browser storage only. Ask me before Stage 3. Until then, use the sample data in
-  `src/data/` so the UI can be built first.
+- **Data storage: Supabase** (decided in Stage 3). Queue reports live in a Supabase `reports`
+  table (`supabase/schema.sql`, sample data in `supabase/seed.sql`), accessed only through
+  `src/lib/reportsApi.js` and shared via `ReportsContext`. Users get an anonymous sign-in, and
+  Row Level Security limits edits/deletes to their own reports. Personal data (checklist
+  ticks, saved places) stays in the browser's localStorage. Places and checklists are sample
+  data in `src/data/`.
 
 ## Design (follow the Design Document)
 

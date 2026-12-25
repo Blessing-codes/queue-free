@@ -116,3 +116,34 @@ export async function deleteReport(reportId) {
     throw new Error("That report could not be deleted. It may already be gone.");
   }
 }
+
+// LIVE UPDATES: Supabase Realtime tells us whenever ANYONE adds, edits
+// or deletes a report, so every open screen updates without a refresh.
+// (Needs the reports table added to Realtime: see supabase/schema.sql.)
+//   handlers – { onInsert(report), onUpdate(report), onDelete(reportId) }
+// Returns a function that stops listening.
+export function subscribeToReportChanges(handlers) {
+  if (!isSupabaseConfigured) return () => {};
+
+  const channel = supabase
+    .channel("reports-changes")
+    .on(
+      "postgres_changes",
+      { event: "*", schema: "public", table: "reports" },
+      (payload) => {
+        if (payload.eventType === "INSERT") {
+          handlers.onInsert(fromDatabaseRow(payload.new));
+        } else if (payload.eventType === "UPDATE") {
+          handlers.onUpdate(fromDatabaseRow(payload.new));
+        } else if (payload.eventType === "DELETE") {
+          // For deletes, Supabase only sends the id of the removed row.
+          handlers.onDelete(payload.old.id);
+        }
+      }
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}

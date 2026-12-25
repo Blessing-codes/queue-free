@@ -71,3 +71,19 @@ create policy "Users delete their own reports"
   on public.reports for delete
   to authenticated
   using (reporter_id = auth.uid());
+
+-- -------------------------------------------------------------
+-- Live updates (Stage 4): send changes to the reports table to every
+-- open browser through Supabase Realtime. Realtime still obeys the
+-- "Anyone can read reports" policy above.
+-- The "if not exists" check makes this safe to run more than once.
+-- -------------------------------------------------------------
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'reports'
+  ) then
+    alter publication supabase_realtime add table public.reports;
+  end if;
+end $$;

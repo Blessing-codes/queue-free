@@ -1,13 +1,19 @@
-import ComingSoon from "@/components/ComingSoon";
+import SavedPlaces from "@/components/saved/SavedPlaces";
+import styles from "./page.module.scss";
 
-// Saved places: places the user bookmarked from the details page.
-// Not one of the four core screens, so it is planned for Stage 6 (polish).
+export const metadata = {
+  title: "Saved places · Queue-Free",
+};
+
+// Saved places: quick access to the places you visit often.
 export default function SavedPlacesPage() {
   return (
-    <ComingSoon
-      title="Saved places"
-      intro="Places you save will appear here for quick access."
-      stage={6}
-    />
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <h1>Saved places</h1>
+        <p className={styles.intro}>Your usual places, with their live queues.</p>
+      </header>
+      <SavedPlaces />
+    </div>
   );
 }

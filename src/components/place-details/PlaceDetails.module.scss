@@ -1,0 +1,136 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/buttons" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+}
+
+// ---------- Heading ----------
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+// "Places / Banks", with a slash between the items.
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: $slate;
+  font-size: 14px;
+
+  li + li::before {
+    content: "/";
+    margin-right: 8px;
+  }
+
+  a {
+    color: $deep-teal;
+    font-weight: 700;
+  }
+}
+
+.meta {
+  color: $slate;
+}
+
+// ---------- Two columns on laptop, one column below ----------
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mainColumn,
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ---------- Cards ----------
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+
+  @include mobile {
+    padding: 16px;
+  }
+}
+
+.sectionTitle {
+  font-size: var(--text-heading);
+}
+
+.small {
+  color: $slate;
+  font-size: 14px;
+}
+
+// ---------- Live status ----------
+.wait {
+  color: $slate;
+  font-size: 18px;
+}
+
+// Larger than on the cards: this is the main thing on the page.
+.waitNumber {
+  color: $ink;
+  font-family: $font-heading;
+  font-size: calc(var(--text-wait) * 1.6);
+  font-weight: 600;
+  line-height: 1;
+}
+
+// Old data: only the number fades, the words stay readable.
+.gettingOld .waitNumber {
+  opacity: 0.55;
+}
+
+// ---------- Best-time tip ----------
+.tip {
+  padding: 16px 20px;
+  border-radius: $radius-card;
+  background-color: $soft-indigo-bg;
+  color: $soft-indigo;
+  font-weight: 700;
+}
+
+.tipNote {
+  font-weight: 400;
+}
+
+// ---------- Buttons ----------
+.primary {
+  @include primary-button;
+  width: 100%;
+}
+
+.secondary {
+  @include secondary-button;
+  width: 100%;
+}
+
+// "Save this place" when it is switched on: mist-teal fill plus a tick.
+.saved {
+  background-color: $mist-teal;
+}

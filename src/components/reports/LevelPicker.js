@@ -1,9 +1,5 @@
-import { LEVELS } from "@/lib/queue";
+import { LEVELS, LEVEL_ORDER, LEVEL_SYMBOLS } from "@/lib/queue";
 import styles from "./LevelPicker.module.scss";
-
-// Icon symbols, so each level has a shape as well as a colour.
-const LEVEL_SYMBOLS = { short: "✓", moderate: "•", long: "!" };
-const LEVEL_ORDER = ["short", "moderate", "long"];
 
 // Three large options: Short, Moderate, Long, each with its time range.
 // They are real radio buttons, so arrow keys and screen readers work.

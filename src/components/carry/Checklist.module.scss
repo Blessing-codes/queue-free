@@ -1,0 +1,168 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/buttons" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+}
+
+// ---------- Heading ----------
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: $slate;
+  font-size: 14px;
+
+  li + li::before {
+    content: "/";
+    margin-right: 8px;
+  }
+
+  a {
+    color: $deep-teal;
+    font-weight: 700;
+  }
+}
+
+.intro {
+  color: $slate;
+  font-size: 18px;
+}
+
+// ---------- Service tabs (look like the filter chips) ----------
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-unit;
+
+  @include mobile {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+}
+
+.tab {
+  flex-shrink: 0;
+  min-height: $tap-target;
+  padding: 0 20px;
+  border: 1px solid $sand;
+  border-radius: $radius-pill;
+  background-color: $white;
+  font-size: var(--text-label);
+  font-weight: 500;
+
+  &:hover {
+    border-color: $deep-teal;
+  }
+}
+
+.selectedTab {
+  border-color: $deep-teal;
+  background-color: $deep-teal;
+  color: $white;
+  font-weight: 700;
+}
+
+// ---------- Laptop: two lists + panel. Smaller: stacked ----------
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Documents and Fees side by side on wide screens.
+.lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.listTitle {
+  margin-bottom: 12px;
+  font-family: $font-body;
+  font-size: var(--text-label);
+  font-weight: 700;
+  color: $slate;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.noFees {
+  color: $slate;
+}
+
+// ---------- Progress panel ----------
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+
+  @include mobile {
+    padding: 16px;
+  }
+}
+
+.progressTitle {
+  font-size: var(--text-heading);
+}
+
+.readyMessage {
+  color: $deep-teal;
+  font-weight: 700;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.total {
+  color: $slate;
+
+  strong {
+    color: $ink;
+  }
+}
+
+.primary {
+  @include primary-button;
+}
+
+.secondary {
+  @include secondary-button;
+}
+
+.note {
+  color: $slate;
+  font-size: var(--text-small);
+}

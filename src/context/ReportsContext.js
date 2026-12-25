@@ -17,6 +17,7 @@ import {
   createReport,
   updateReport,
   deleteReport,
+  subscribeToReportChanges,
 } from "@/lib/reportsApi";
 import { LEVEL_MINUTES } from "@/lib/queue";
 
@@ -27,6 +28,14 @@ async function loadFromDatabase() {
   const userId = await ensureSignedIn();
   const reports = await fetchReports();
   return { userId, reports };
+}
+
+// Puts a report at the top of the list, replacing any older copy with
+// the same id. Needed because our own new report can arrive twice:
+// once from addReport() and once from the live update.
+function addOrReplace(list, report) {
+  const others = list.filter((existing) => existing.id !== report.id);
+  return [report, ...others];
 }
 
 export function ReportsProvider({ children }) {
@@ -61,6 +70,24 @@ export function ReportsProvider({ children }) {
     };
   }, [loadAttempt]);
 
+  // LIVE UPDATES: once loaded, listen for reports from everyone else.
+  useEffect(() => {
+    if (status !== "ready") return;
+
+    const stopListening = subscribeToReportChanges({
+      onInsert: (report) => setReports((current) => addOrReplace(current, report)),
+      onUpdate: (report) =>
+        setReports((current) =>
+          current.map((existing) => (existing.id === report.id ? report : existing))
+        ),
+      onDelete: (reportId) =>
+        setReports((current) => current.filter((existing) => existing.id !== reportId)),
+    });
+
+    // Stop listening if the app closes or reloads the data.
+    return stopListening;
+  }, [status]);
+
   function retry() {
     setStatus("loading");
     setLoadAttempt(loadAttempt + 1);
@@ -70,7 +97,7 @@ export function ReportsProvider({ children }) {
   async function addReport(placeId, level) {
     const newReport = await createReport(placeId, LEVEL_MINUTES[level]);
     // Newest first, like the list from the database.
-    setReports((current) => [newReport, ...current]);
+    setReports((current) => addOrReplace(current, newReport));
     return newReport;
   }
 

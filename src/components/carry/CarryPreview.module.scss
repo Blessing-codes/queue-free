@@ -1,0 +1,23 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/buttons" as *;
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.text {
+  color: $slate;
+  font-size: 14px;
+
+  strong {
+    color: $ink;
+  }
+}
+
+.link {
+  @include secondary-button;
+  width: 100%;
+}

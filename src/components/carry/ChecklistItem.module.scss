@@ -1,0 +1,51 @@
+@use "../../styles/tokens" as *;
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $deep-teal;
+  }
+
+  // Focus ring on the whole row when the checkbox has keyboard focus.
+  &:has(.checkbox:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+// Ticked rows get a soft mist-teal fill (the tick itself is the main signal).
+.checked {
+  background-color: $mist-teal;
+  border-color: $deep-teal;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: $deep-teal;
+  cursor: pointer;
+
+  // The row shows the focus ring instead.
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.label {
+  flex: 1;
+}
+
+.amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
