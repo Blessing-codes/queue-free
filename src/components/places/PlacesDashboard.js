@@ -3,10 +3,10 @@
 // "use client": this component uses state (search text, chosen filter)
 // and effects, which only work in the browser.
 
-import { startTransition, useEffect, useState } from "react";
+import { useState } from "react";
 import { places } from "@/data/places";
 import { ALL_CATEGORIES } from "@/data/categories";
-import { createSampleReports } from "@/data/sampleReports";
+import { useReports } from "@/context/ReportsContext";
 import useNow from "@/hooks/useNow";
 import {
   getReportsForPlace,
@@ -29,16 +29,11 @@ export default function PlacesDashboard() {
   const [searchText, setSearchText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORIES);
   const [shortestFirst, setShortestFirst] = useState(false);
-  const [reports, setReports] = useState(null); // null = not loaded yet
+  // Reports come from Supabase through the shared ReportsContext.
+  const { reports, status, errorMessage, retry } = useReports();
   const now = useNow();
 
-  // Load the sample reports once, when the page opens in the browser.
-  // (In Stage 3 this is replaced by real, stored reports.)
-  useEffect(() => {
-    startTransition(() => setReports(createSampleReports(Date.now())));
-  }, []);
-
-  const isLoading = reports === null || now === null;
+  const isLoading = status === "loading" || now === null;
 
   // ---------- Header (shown even while loading) ----------
   const header = (
@@ -57,6 +52,21 @@ export default function PlacesDashboard() {
       </header>
     </>
   );
+
+  if (status === "error") {
+    return (
+      <div className={styles.dashboard}>
+        {header}
+        <div className={styles.empty} role="alert">
+          <p>We couldn&apos;t load the live queues. Check your connection and try again.</p>
+          <p className={styles.errorDetail}>{errorMessage}</p>
+          <button type="button" className={styles.clearButton} onClick={retry}>
+            Try again
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (

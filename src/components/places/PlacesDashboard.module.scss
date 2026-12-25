@@ -83,6 +83,12 @@
   background-color: $white;
 }
 
+// The technical reason, smaller, for whoever is debugging.
+.errorDetail {
+  color: $slate;
+  font-size: var(--text-small);
+}
+
 .clearButton {
   @include secondary-button;
 }

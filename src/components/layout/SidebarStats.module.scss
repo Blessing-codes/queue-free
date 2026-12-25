@@ -1,0 +1,19 @@
+@use "../../styles/tokens" as *;
+
+.box {
+  margin-top: auto; // pushes the box to the bottom of the sidebar
+  padding: 16px;
+  border-radius: $radius-card;
+  background-color: $deep-teal-light;
+  color: $white;
+  font-size: 15px;
+
+  // Tablet: the sidebar is too narrow for this box.
+  @include tablet {
+    display: none;
+  }
+}
+
+.title {
+  font-weight: 700;
+}

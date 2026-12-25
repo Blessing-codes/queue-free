@@ -20,6 +20,16 @@ export const LEVELS = {
   long: { label: "Long", range: "45 minutes or more" },
 };
 
+// People report a level (one tap), not an exact number of minutes.
+// We store a typical number for each level so that reports can be
+// averaged: Short = 10, Moderate = 30, Long = 60 minutes.
+// These turn back into the same level with getLevelFromMinutes().
+export const LEVEL_MINUTES = {
+  short: 10,
+  moderate: 30,
+  long: 60,
+};
+
 // Short is under 15 minutes, Moderate is 15 to 44, Long is 45 or more.
 export function getLevelFromMinutes(waitMinutes) {
   if (waitMinutes < 15) return "short";

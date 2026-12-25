@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import NavList from "./NavList";
 import NavLinks from "./NavLinks";
+import SidebarStats from "./SidebarStats";
 import styles from "./Sidebar.module.scss";
 
 // The deep-teal sidebar shown on laptop and tablet screens.
@@ -23,6 +24,8 @@ export default function Sidebar() {
           <NavLinks variant="sidebar" />
         </Suspense>
       </nav>
+
+      <SidebarStats />
     </aside>
   );
 }

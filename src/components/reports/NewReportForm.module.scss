@@ -1,0 +1,57 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/buttons" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+}
+
+.title {
+  font-size: var(--text-heading);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.select {
+  min-height: $tap-target;
+  padding: 0 12px;
+  border: 1px solid $sand;
+  border-radius: $radius-button;
+  background-color: $white;
+}
+
+.submit {
+  @include primary-button;
+  align-self: flex-start;
+}
+
+// Messages use words, not just colour. Teal and slate, because
+// green/amber/red are kept for queue levels only.
+.success {
+  color: $deep-teal;
+  font-weight: 700;
+}
+
+.error {
+  color: $ink;
+  font-weight: 700;
+}
+
+// Empty message paragraphs take no space.
+.success:empty,
+.error:empty {
+  display: none;
+}

@@ -1,12 +1,21 @@
-import ComingSoon from "@/components/ComingSoon";
+import MyReports from "@/components/reports/MyReports";
+import styles from "./page.module.scss";
 
-// My reports: the queue reports this user has sent. Built in Stage 3.
+export const metadata = {
+  title: "My reports · Queue-Free",
+};
+
+// My reports: send a report, and see, edit or delete your own reports.
 export default function MyReportsPage() {
   return (
-    <ComingSoon
-      title="My reports"
-      intro="The queue reports you have shared, so you can edit or delete them."
-      stage={3}
-    />
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <h1>My reports</h1>
+        <p className={styles.intro}>
+          The queues you have reported. You can change or delete them at any time.
+        </p>
+      </header>
+      <MyReports />
+    </div>
   );
 }

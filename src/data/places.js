@@ -97,3 +97,8 @@ export const places = [
     closeHour: 17,
   },
 ];
+
+// Finds a place by its id, e.g. getPlace("ecobank-ridge").
+export function getPlace(placeId) {
+  return places.find((place) => place.id === placeId);
+}

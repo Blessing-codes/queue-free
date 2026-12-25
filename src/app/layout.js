@@ -1,5 +1,6 @@
 import { Fraunces, Inter } from "next/font/google";
 import AppShell from "@/components/layout/AppShell";
+import { ReportsProvider } from "@/context/ReportsContext";
 import "./globals.scss";
 
 // next/font downloads these Google Fonts at build time and serves
@@ -27,7 +28,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body>
-        <AppShell>{children}</AppShell>
+        {/* Every page (and the sidebar) can read the shared reports. */}
+        <ReportsProvider>
+          <AppShell>{children}</AppShell>
+        </ReportsProvider>
       </body>
     </html>
   );

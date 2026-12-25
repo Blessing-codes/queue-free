@@ -1,0 +1,95 @@
+@use "../../styles/tokens" as *;
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// A large row: icon, word, time range. (Design Document 9.1 "Report option")
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 16px;
+  border: 2px solid $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $deep-teal;
+  }
+
+  // Show the focus ring on the whole row when its radio has keyboard focus.
+  &:has(.radio:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+// Selected: mist teal fill and a teal border.
+.selected {
+  border-color: $deep-teal;
+  background-color: $mist-teal;
+}
+
+// The real radio button is hidden visually; the whole row shows the choice.
+// It is still there for keyboard and screen-reader users.
+.radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: $white;
+  font-weight: 700;
+}
+
+// Queue-level colours: used here because these ARE the queue levels.
+.short {
+  background-color: $short-green;
+}
+
+.moderate {
+  background-color: $moderate-amber;
+  color: $ink; // dark symbol reads better on amber
+}
+
+.long {
+  background-color: $long-red;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.word {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.range {
+  color: $slate;
+  font-size: 14px;
+}

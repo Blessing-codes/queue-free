@@ -1,0 +1,55 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/buttons" as *;
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid $sand;
+  border-radius: $radius-card;
+  background-color: $white;
+}
+
+.summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.placeName {
+  font-family: $font-body;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.meta {
+  color: $slate;
+  font-size: var(--text-small);
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary {
+  @include primary-button;
+}
+
+// Delete uses the normal secondary style, not red: red means "long queue".
+.secondary {
+  @include secondary-button;
+}
+
+.error {
+  font-weight: 700;
+}
