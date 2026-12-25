@@ -29,10 +29,12 @@ create index if not exists reports_created_at_idx on public.reports (created_at 
 alter table public.reports enable row level security;
 
 -- Table permissions: which roles may even try each action.
--- (Newer Supabase projects don't grant these automatically.)
 -- The policies below then decide WHICH rows each user may touch.
 --   anon          = browser not signed in
 --   authenticated = signed in, including anonymous sign-ins
+-- Start from nothing: Supabase's defaults differ between projects and
+-- can include TRUNCATE (empty the table), which ignores the policies.
+revoke all on public.reports from anon, authenticated;
 grant select on public.reports to anon, authenticated;
 grant insert, delete on public.reports to authenticated;
 
